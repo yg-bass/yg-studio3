@@ -1,0 +1,2250 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>YG BASS Studio — Luxury AR & iPhone Ringtone Suite</title>
+<style>
+:root {
+  --bg: #060608;
+  --card: rgba(18, 17, 23, 0.94);
+  --card-border: rgba(212, 175, 55, 0.28);
+  --gold-light: #fbe59e;
+  --gold: #d4af37;
+  --gold-dark: #9c761c;
+  --text: #f7efe0;
+  --muted: #a39a8a;
+  --danger: #e62e25;
+  --radius: 20px;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: radial-gradient(circle at 50% 0%, #1c1509 0%, #060608 60%);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  overflow-x: hidden;
+}
+
+body {
+  padding: calc(10px + env(safe-area-inset-top, 0px)) 12px calc(28px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Header */
+.header-block {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 235, 180, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-emblem {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+  color: #0b0904;
+  font-weight: 900;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(212, 175, 55, 0.35);
+}
+
+.brand-title {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  background: linear-gradient(90deg, #fff5d6, #d4af37);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.brand-sub {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+}
+
+.pro-badge {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  color: var(--gold-light);
+  background: rgba(212, 175, 55, 0.12);
+}
+
+.mode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 5px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.mode-tab {
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.mode-tab.active {
+  background: linear-gradient(135deg, rgba(247, 223, 148, 0.2), rgba(212, 175, 55, 0.12));
+  color: var(--gold-light);
+  border: 1px solid rgba(212, 175, 55, 0.42);
+}
+
+/* Blocks */
+.tool-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tool-section[hidden] {
+  display: none !important;
+}
+
+.block-card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 14px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 235, 180, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.block-title {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.1px;
+  color: var(--gold);
+}
+
+.block-hint {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* AR Stage */
+.stage-block {
+  padding: 8px;
+  position: relative;
+}
+
+.stage-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  max-height: 60vh;
+  background: #000;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  margin: 0 auto;
+}
+
+#c {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  touch-action: none;
+}
+
+#lamp {
+  position: absolute;
+  inset: 0;
+  border: 22px solid rgba(255, 250, 240, 0.94);
+  box-shadow: inset 0 0 45px rgba(255, 245, 220, 0.85);
+  border-radius: 14px;
+  pointer-events: none;
+}
+
+.stage-hud-top {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.hud-pill {
+  background: rgba(10, 10, 14, 0.78);
+  border: 1px solid rgba(212, 175, 55, 0.38);
+  color: var(--gold-light);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+.hud-rec {
+  background: rgba(195, 22, 16, 0.92);
+  border-color: #ff7870;
+  color: #fff;
+  animation: pulseRec 1.1s infinite;
+}
+
+@keyframes pulseRec {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.stage-hud-bottom {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+
+#msg {
+  background: rgba(8, 8, 12, 0.84);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  color: var(--gold-light);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  text-align: center;
+  max-width: 95%;
+}
+
+.gesture-strip {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.gesture-chip {
+  background: rgba(0, 0, 0, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e6dcc8;
+  font-size: 10.5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+/* Grids & Buttons */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.btn, .file-btn {
+  position: relative;
+  overflow: hidden;
+  min-height: 48px;
+  border-radius: 13px;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  background: linear-gradient(180deg, rgba(40, 36, 30, 0.94), rgba(22, 20, 18, 0.98));
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  text-align: center;
+  user-select: none;
+  text-decoration: none;
+}
+
+.btn:active, .file-btn:active {
+  transform: scale(0.97);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 52%, var(--gold-dark) 100%);
+  color: #0d0a04;
+  border: 0;
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.3);
+}
+
+.btn-active {
+  border-color: var(--gold);
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.28), rgba(212, 175, 55, 0.12));
+  color: var(--gold-light);
+}
+
+.btn-rec {
+  background: linear-gradient(135deg, #ff3b30 0%, #b3120b 100%);
+  color: #fff;
+  border: 0;
+  box-shadow: 0 6px 20px rgba(230, 46, 37, 0.34);
+}
+
+.btn-rec.recording {
+  background: linear-gradient(135deg, #2b2b30, #16161a);
+  border: 1px solid #ff453a;
+  color: #ff6961;
+}
+
+/* Нативный input перекрывает всю кнопку для 100% срабатывания на iOS/Android */
+.file-btn input[type="file"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  font-size: 100px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Ringtone Studio */
+.file-meta-box {
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.file-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gold-light);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.file-stats {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.wave-wrap {
+  position: relative;
+  width: 100%;
+  height: 126px;
+  background: #09090d;
+  border-radius: 14px;
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  overflow: hidden;
+  touch-action: none;
+}
+
+#waveCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.time-readout {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.metric-box {
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+  padding: 8px 10px;
+  text-align: center;
+}
+
+.metric-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--muted);
+}
+
+.metric-val {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--gold-light);
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.control-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.control-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.control-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.control-sub {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.pill-group {
+  display: flex;
+  gap: 5px;
+}
+
+.mini-pill {
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.mini-pill.active {
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  color: #0b0904;
+  border-color: transparent;
+}
+
+.guide-box {
+  background: rgba(212, 175, 55, 0.07);
+  border: 1px solid rgba(212, 175, 55, 0.24);
+  border-radius: 14px;
+  padding: 11px 12px;
+  font-size: 12px;
+  line-height: 1.48;
+  color: #e4dac8;
+}
+
+.guide-box strong {
+  color: var(--gold-light);
+}
+
+.guide-steps {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+.guide-steps li {
+  margin-bottom: 4px;
+}
+
+.status-toast {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gold-light);
+  text-align: center;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(212, 175, 55, 0.14);
+  border: 1px solid rgba(212, 175, 55, 0.34);
+}
+
+.warn-banner {
+  background: rgba(230, 46, 37, 0.16);
+  border: 1px solid rgba(255, 105, 97, 0.45);
+  color: #ffd6d3;
+  border-radius: 14px;
+  padding: 10px 12px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+/* Скрытые медиа-элементы в DOM (обязательно в DOM для iOS Safari decode) */
+.hidden-media-pool {
+  position: fixed;
+  left: -9999px;
+  top: -9999px;
+  width: 2px;
+  height: 2px;
+  opacity: 0.01;
+  pointer-events: none;
+  overflow: hidden;
+}
+</style>
+</head>
+<body>
+
+<div class="hidden-media-pool" aria-hidden="true">
+  <video id="camVid" playsinline webkit-playsinline muted autoplay></video>
+  <video id="bgVid" playsinline webkit-playsinline loop preload="auto"></video>
+  <audio id="bgMusic" playsinline loop preload="auto"></audio>
+  <audio id="rtAudioPlayer" playsinline loop preload="auto"></audio>
+</div>
+
+<div class="app-shell">
+  <!-- БЛОК 0: ШАПКА И ПЕРЕКЛЮЧАТЕЛЬ ИНСТРУМЕНТОВ -->
+  <header class="header-block">
+    <div class="brand-row">
+      <div class="brand-left">
+        <div class="brand-emblem">YG</div>
+        <div>
+          <div class="brand-title">YG BASS STUDIO</div>
+          <div class="brand-sub">Luxury Media Suite</div>
+        </div>
+      </div>
+      <div class="pro-badge">PRO 9:16 • M4R</div>
+    </div>
+
+    <div class="warn-banner" id="envWarn" hidden></div>
+
+    <nav class="mode-tabs" role="tablist">
+      <button type="button" class="mode-tab active" id="tabStudio">🎬 AR Видео-студия</button>
+      <button type="button" class="mode-tab" id="tabRingtone">🔔 Рингтон iPhone</button>
+    </nav>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- МОДУЛЬ 1: AR ВИДЕО-СТУДИЯ (БЛОЧНАЯ СТРУКТУРА)             -->
+  <!-- ========================================================= -->
+  <main class="tool-section" id="sectionStudio">
+
+    <!-- Блок 1.1: Экран предпросмотра 9:16 -->
+    <section class="block-card stage-block">
+      <div class="stage-wrap">
+        <canvas id="c" width="720" height="1280"></canvas>
+        <div id="lamp" hidden></div>
+
+        <div class="stage-hud-top">
+          <div class="hud-pill" id="handStatus">✋ Жесты: ожидание</div>
+          <div class="hud-pill hud-rec" id="recBadge" hidden>● REC 00:00</div>
+        </div>
+
+        <div class="stage-hud-bottom">
+          <div id="msg">Нажмите «Камера» или рисуйте пальцем по экрану</div>
+          <div class="gesture-strip">
+            <span class="gesture-chip">✋ Ладонь — щит</span>
+            <span class="gesture-chip">☝️ Палец — огонь</span>
+            <span class="gesture-chip">🤏 Щепотка — взрыв</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок 1.2: Источники видео и звука -->
+    <section class="block-card">
+      <div class="block-header">
+        <div class="block-title">🎥 Блок 1 • Камера и медиа</div>
+        <div class="block-hint">9:16 Full HD</div>
+      </div>
+      <div class="grid-2">
+        <button type="button" class="btn btn-gold" id="go">📷 Включить камеру</button>
+        <label class="file-btn">🎞 Видео из галереи<input id="vfile" type="file" accept="video/*,image/*"></label>
+        <label class="file-btn">🎵 Мой трек<input id="file" type="file" accept="audio/*,video/*"></label>
+        <button type="button" class="btn" id="synthBtn">⚡ Тест-бит YG</button>
+      </div>
+    </section>
+
+    <!-- Блок 1.3: Визуальные эффекты и свет -->
+    <section class="block-card">
+      <div class="block-header">
+        <div class="block-title">✨ Блок 2 • Свет и стиль</div>
+        <div class="block-hint" id="themeName">Gold & Fire</div>
+      </div>
+      <div class="grid-3">
+        <button type="button" class="btn" id="light">💡 Свет: выкл</button>
+        <button type="button" class="btn" id="themeBtn">🎨 Стиль</button>
+        <button type="button" class="btn btn-active" id="wmBtn">🏷 YG BASS</button>
+      </div>
+    </section>
+
+    <!-- Блок 1.4: Запись и экспорт ролика -->
+    <section class="block-card">
+      <div class="block-header">
+        <div class="block-title">🎬 Блок 3 • Запись ролика</div>
+        <div class="block-hint" id="recHint">30 FPS + Аудио</div>
+      </div>
+      <div class="grid-2">
+        <button type="button" class="btn btn-rec" id="rec">● Записать</button>
+        <button type="button" class="btn btn-gold" id="save" hidden>📤 Сохранить ролик</button>
+      </div>
+      <a class="btn" id="saveFallbackLink" hidden>⬇️ Скачать файл напрямую</a>
+    </section>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- МОДУЛЬ 2: СТУДИЯ РИНГТОНОВ ДЛЯ IPHONE (30 СЕК)            -->
+  <!-- ========================================================= -->
+  <main class="tool-section" id="sectionRingtone" hidden>
+
+    <!-- Блок 2.1: Загрузка аудио или видеофайла -->
+    <section class="block-card">
+      <div class="block-header">
+        <div class="block-title">📂 Блок 1 • Выбор медиафайла</div>
+        <div class="block-hint">MP3, WAV, M4A, MP4, MOV</div>
+      </div>
+
+      <label class="file-btn btn-gold">
+        📥 Выбрать аудио или видео с устройства
+        <input id="rtFile" type="file">
+      </label>
+
+      <button type="button" class="btn" id="rtUseStudioTrack" hidden>🔄 Взять файл из Видео-студии</button>
+
+      <div class="file-meta-box" id="rtMetaBox" hidden>
+        <div style="min-width:0;flex:1">
+          <div class="file-name" id="rtFileName">track.mp3</div>
+          <div class="file-stats" id="rtFileStats">Длительность: 00:00 • 44.1 kHz</div>
+        </div>
+        <div class="pro-badge">ГОТОВ</div>
+      </div>
+    </section>
+
+    <!-- Блок 2.2: Визуальная волна и выбор 30 сек -->
+    <section class="block-card" id="rtEditorBlock">
+      <div class="block-header">
+        <div class="block-title">✂️ Блок 2 • Выделение (до 30 сек)</div>
+        <div class="block-hint">Тяните рамку или края</div>
+      </div>
+
+      <div class="wave-wrap">
+        <canvas id="waveCanvas" width="900" height="252"></canvas>
+      </div>
+
+      <div class="time-readout">
+        <div class="metric-box">
+          <div class="metric-label">Начало</div>
+          <div class="metric-val" id="rtStartVal">0.0 с</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Длина</div>
+          <div class="metric-val" id="rtDurVal">30.0 с</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Конец</div>
+          <div class="metric-val" id="rtEndVal">30.0 с</div>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <button type="button" class="btn" id="rtNudgeLeft">⏪ -0.5с</button>
+        <button type="button" class="btn btn-active" id="rtPreset30">⏱ 30 сек (iOS)</button>
+        <button type="button" class="btn" id="rtNudgeRight">+0.5с ⏩</button>
+      </div>
+      <div class="grid-2">
+        <button type="button" class="btn" id="rtPreset15">⚡ 15 сек</button>
+        <button type="button" class="btn" id="rtPreset20">🔥 20 сек</button>
+      </div>
+    </section>
+
+    <!-- Блок 2.3: Мастеринг звука и предпрослушивание -->
+    <section class="block-card">
+      <div class="block-header">
+        <div class="block-title">🎚 Блок 3 • Мастеринг и тест</div>
+        <div class="block-hint" id="rtPlayTime">0.0 / 30.0 с</div>
+      </div>
+
+      <div class="control-row">
+        <div>
+          <div class="control-label">Плавный вход (Fade In)</div>
+          <div class="control-sub">Мягкое нарастание звонка</div>
+        </div>
+        <div class="pill-group" id="fadeInGroup">
+          <button type="button" class="mini-pill" data-val="0">0с</button>
+          <button type="button" class="mini-pill active" data-val="1.5">1.5с</button>
+          <button type="button" class="mini-pill" data-val="3">3с</button>
+        </div>
+      </div>
+
+      <div class="control-row">
+        <div>
+          <div class="control-label">Плавный выход (Fade Out)</div>
+          <div class="control-sub">Красивое затухание в конце</div>
+        </div>
+        <div class="pill-group" id="fadeOutGroup">
+          <button type="button" class="mini-pill" data-val="0">0с</button>
+          <button type="button" class="mini-pill active" data-val="2">2с</button>
+          <button type="button" class="mini-pill" data-val="3.5">3.5с</button>
+        </div>
+      </div>
+
+      <div class="control-row">
+        <div>
+          <div class="control-label">YG Bass Boost + Нормализация</div>
+          <div class="control-sub">Плотный бас и макс. громкость</div>
+        </div>
+        <button type="button" class="mini-pill active" id="rtBassBoostBtn">Вкл</button>
+      </div>
+
+      <button type="button" class="btn btn-gold" id="rtPreviewBtn">▶ Прослушать фрагмент (повтор)</button>
+    </section>
+
+    <!-- Блок 2.4: Экспорт для iPhone и инструкция -->
+    <section class="block-card">
+      <div class="block-header">
+        <div class="block-title">📲 Блок 4 • Экспорт для iPhone</div>
+        <div class="block-hint">Формат Apple</div>
+      </div>
+
+      <div class="grid-2">
+        <button type="button" class="btn btn-gold" id="rtExportM4R">🔔 Скачать .M4R</button>
+        <button type="button" class="btn" id="rtExportWav">🎼 Скачать .WAV</button>
+      </div>
+
+      <div class="status-toast" id="rtStatus" hidden>Готово!</div>
+      <a class="btn" id="rtDirectDownload" hidden>⬇️ Нажмите, если файл не скачался</a>
+
+      <div class="guide-box">
+        <strong>Как поставить рингтон на iPhone без компьютера:</strong>
+        <ol class="guide-steps">
+          <li>Нажмите <strong>«Скачать .M4R»</strong> (или <strong>.WAV</strong>) и выберите <strong>«Сохранить в Файлы»</strong>.</li>
+          <li>Откройте приложение <strong>GarageBand</strong> на iPhone → выберите <em>Аудиорекордер</em> → сверху слева нажмите значок <strong>дорожек</strong>, а справа сверху значок <strong>петли</strong> → вкладка <strong>«Файлы»</strong> → перетащите трек на дорожку.</li>
+          <li>Нажмите стрелку слева сверху → <strong>«Мои песни»</strong> → зажмите проект → <strong>«Поделиться» → «Рингтон»</strong>.</li>
+        </ol>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+(function() {
+  const $ = id => document.getElementById(id);
+
+  // Проверка среды запуска (например, встроенный просмотрщик файлов iOS QuickLook)
+  if (!window.isSecureContext && location.protocol !== 'file:') {
+    $('envWarn').hidden = false;
+    $('envWarn').textContent = '⚠️ Страница открыта по незащищённому соединению. Для доступа к камере откройте её в Safari или Chrome.';
+  } else if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    $('envWarn').hidden = false;
+    $('envWarn').textContent = 'ℹ️ Камера недоступна в этом окне предпросмотра (QuickLook). Нажмите «Поделиться → Открыть в Safari», чтобы включить камеру. Загрузка файлов и создание рингтона работают и здесь!';
+  }
+
+  /* ============================================================================
+     НАВИГАЦИЯ МЕЖДУ БЛОКАМИ
+     ============================================================================ */
+  const tabStudio = $('tabStudio');
+  const tabRingtone = $('tabRingtone');
+  const sectionStudio = $('sectionStudio');
+  const sectionRingtone = $('sectionRingtone');
+
+  tabStudio.onclick = () => {
+    stopRingtonePreview();
+    tabStudio.classList.add('active');
+    tabRingtone.classList.remove('active');
+    sectionStudio.hidden = false;
+    sectionRingtone.hidden = true;
+  };
+
+  tabRingtone.onclick = () => {
+    tabRingtone.classList.add('active');
+    tabStudio.classList.remove('active');
+    sectionRingtone.hidden = false;
+    sectionStudio.hidden = true;
+    drawWaveform();
+  };
+
+  /* ============================================================================
+     МОДУЛЬ 1: YG BASS AR VIDEO STUDIO
+     ============================================================================ */
+  const V = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
+  const c = $('c'), g = c.getContext('2d'), W = 720, H = 1280;
+
+  const vid = $('camVid');
+  const bg = $('bgVid');
+  const music = $('bgMusic');
+
+  const dk = document.createElement('canvas');
+  const dg = dk.getContext('2d');
+
+  let useBg = false;
+  let finger = null;
+  let hand = null;
+  let ac = null, an = null, out = null, data = null;
+  let musicConnected = false, bgConnected = false;
+  let lamp = false;
+  let showWatermark = true;
+  let parts = [];
+  let rings = [];
+  let shake = 0;
+  let lastT = -1;
+  let rec = null, clip = null, recTimer = null, recSec = 0, recBytes = 0;
+  let beatAt = 0;
+  let lastLoadedMediaFile = null;
+
+  const handStates = [
+    { tip: null, pinched: false, shield: null },
+    { tip: null, pinched: false, shield: null }
+  ];
+
+  const THEMES = [
+    {
+      name: 'Gold & Fire',
+      shieldColor: '#f5d061',
+      shieldBinary: '#fff1b8',
+      ringColor: '#ffbe44',
+      particleFn: (l) => `rgb(255, ${55 + (l * l * 185) | 0}, ${18 + (l * 40) | 0})`
+    },
+    {
+      name: 'Cyber Ice',
+      shieldColor: '#4db8ff',
+      shieldBinary: '#bce6ff',
+      ringColor: '#38d9ff',
+      particleFn: (l) => `rgb(${30 + (l * l * 180) | 0}, ${140 + (l * 115) | 0}, 255)`
+    },
+    {
+      name: 'Royal Crimson',
+      shieldColor: '#ff4d8d',
+      shieldBinary: '#ffd1e3',
+      ringColor: '#ff2e63',
+      particleFn: (l) => `rgb(255, ${25 + (l * l * 140) | 0}, ${75 + (l * 110) | 0})`
+    }
+  ];
+  let themeIdx = 0;
+
+  let synthInterval = null;
+  let synthStep = 0;
+
+  function initAudio() {
+    try {
+      if (!ac) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        ac = new AudioCtx();
+        an = ac.createAnalyser();
+        an.fftSize = 256;
+        an.smoothingTimeConstant = 0.78;
+        data = new Uint8Array(an.frequencyBinCount);
+
+        if (ac.createMediaStreamDestination) {
+          out = ac.createMediaStreamDestination();
+          // Фоновый опорный сигнал с нулевой громкостью для стабильной записи на iOS Safari
+          const keepOsc = ac.createOscillator();
+          const keepGain = ac.createGain();
+          keepGain.gain.value = 0.00001;
+          keepOsc.connect(keepGain);
+          keepGain.connect(out);
+          keepOsc.start();
+          an.connect(out);
+        }
+        an.connect(ac.destination);
+      }
+      if (ac && ac.state === 'suspended') {
+        ac.resume().catch(() => {});
+      }
+    } catch (e) {
+      console.warn('Audio init warning:', e);
+    }
+  }
+
+  function connectMediaToAnalyser(mediaEl, type) {
+    initAudio();
+    if (!ac || !an) return;
+    try {
+      if (type === 'music' && !musicConnected) {
+        ac.createMediaElementSource(mediaEl).connect(an);
+        musicConnected = true;
+      } else if (type === 'bg' && !bgConnected) {
+        ac.createMediaElementSource(mediaEl).connect(an);
+        bgConnected = true;
+      }
+    } catch (e) {
+      console.warn('MediaElementSource warning:', e);
+    }
+  }
+
+  function toggleSynthBeat() {
+    initAudio();
+    if (synthInterval) {
+      clearInterval(synthInterval);
+      synthInterval = null;
+      $('synthBtn').classList.remove('btn-active');
+      $('synthBtn').textContent = '⚡ Тест-бит YG';
+      return;
+    }
+
+    music.pause();
+    synthStep = 0;
+    $('synthBtn').classList.add('btn-active');
+    $('synthBtn').textContent = '⏹ Стоп тест-бит';
+
+    const bassNotes = [55, 55, 65.41, 55, 73.42, 65.41, 49.0, 55];
+    const stepMs = (60 / 124 / 2) * 1000;
+
+    const triggerStep = () => {
+      if (!ac || !an) return;
+      const t = ac.currentTime;
+      const isKick = synthStep % 2 === 0;
+
+      if (isKick) {
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(135, t);
+        osc.frequency.exponentialRampToValueAtTime(38, t + 0.14);
+
+        gain.gain.setValueAtTime(0.95, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.32);
+
+        osc.connect(gain);
+        gain.connect(an);
+        osc.start(t);
+        osc.stop(t + 0.34);
+      }
+
+      const bOsc = ac.createOscillator();
+      const bFilter = ac.createBiquadFilter();
+      const bGain = ac.createGain();
+      bOsc.type = 'sawtooth';
+      bOsc.frequency.setValueAtTime(bassNotes[synthStep % bassNotes.length], t);
+
+      bFilter.type = 'lowpass';
+      bFilter.frequency.setValueAtTime(isKick ? 180 : 420, t);
+      bFilter.frequency.exponentialRampToValueAtTime(110, t + 0.22);
+
+      bGain.gain.setValueAtTime(isKick ? 0.25 : 0.55, t);
+      bGain.gain.exponentialRampToValueAtTime(0.001, t + 0.23);
+
+      bOsc.connect(bFilter);
+      bFilter.connect(bGain);
+      bGain.connect(an);
+      bOsc.start(t);
+      bOsc.stop(t + 0.24);
+
+      synthStep++;
+    };
+
+    triggerStep();
+    synthInterval = setInterval(triggerStep, stepMs);
+  }
+
+  $('synthBtn').onclick = toggleSynthBeat;
+
+  $('go').onclick = async () => {
+    initAudio();
+    $('go').textContent = '⏳ Включаю камеру…';
+    $('go').disabled = true;
+
+    try {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        throw new Error('Откройте файл в браузере Safari или Chrome');
+      }
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: 'user' },
+        audio: false
+      });
+      vid.srcObject = stream;
+      await vid.play();
+
+      useBg = false;
+      $('go').textContent = '✅ Камера активна';
+      $('go').classList.remove('btn-gold');
+      $('go').classList.add('btn-active');
+      $('go').disabled = false;
+      $('msg').hidden = false;
+      $('msg').textContent = '⏳ Загружаю ИИ жестов рук…';
+
+      // Загружаем MediaPipe асинхронно, не блокируя показ камеры!
+      try {
+        const visionMod = await import(V + '/vision_bundle.mjs');
+        const vision = await visionMod.FilesetResolver.forVisionTasks(V + '/wasm');
+        hand = await visionMod.HandLandmarker.createFromOptions(vision, {
+          baseOptions: {
+            modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task'
+          },
+          runningMode: 'VIDEO',
+          numHands: 2
+        });
+        $('handStatus').textContent = '✋ Жесты: поиск рук';
+        $('msg').hidden = true;
+      } catch (aiErr) {
+        $('handStatus').textContent = '☝️ Режим касания';
+        $('msg').textContent = 'Камера включена! Рисуйте огнём пальцем по экрану';
+        setTimeout(() => { $('msg').hidden = true; }, 3000);
+      }
+    } catch (e) {
+      $('go').disabled = false;
+      $('go').textContent = '🔄 Повторить камеру';
+      $('msg').hidden = false;
+      $('msg').textContent = 'Ошибка камеры: ' + (e.message || 'нет доступа');
+    }
+  };
+
+  function notifyRingtoneFileAvailable(file) {
+    lastLoadedMediaFile = file;
+    $('rtUseStudioTrack').hidden = false;
+    $('rtUseStudioTrack').textContent = `🔄 Взять «${file.name.slice(0, 22)}» в Рингтоны`;
+  }
+
+  $('file').onchange = e => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    initAudio();
+    if (synthInterval) toggleSynthBeat();
+    music.pause();
+    music.src = URL.createObjectURL(f);
+    music.load();
+    connectMediaToAnalyser(music, 'music');
+    music.play().catch(() => {});
+    $('msg').hidden = false;
+    $('msg').textContent = '🎵 Трек: ' + f.name;
+    setTimeout(() => { if (hand) $('msg').hidden = true; }, 2500);
+    notifyRingtoneFileAvailable(f);
+  };
+
+  const failBgPlay = () => {
+    $('msg').hidden = false;
+    $('msg').textContent = 'Нажмите на экран, чтобы запустить видео';
+  };
+
+  $('vfile').onchange = e => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    initAudio();
+    if (synthInterval) toggleSynthBeat();
+    music.pause();
+    music.removeAttribute('src');
+    music.load();
+    useBg = true;
+    bg.src = URL.createObjectURL(f);
+    bg.muted = false;
+    bg.load();
+    connectMediaToAnalyser(bg, 'bg');
+    $('msg').hidden = false;
+    $('msg').textContent = '🎞 Видео загружено: ' + f.name;
+    bg.play().then(() => {
+      setTimeout(() => { $('msg').hidden = true; }, 1800);
+    }).catch(failBgPlay);
+    notifyRingtoneFileAvailable(f);
+  };
+
+  // Рисование огня пальцем по экрану
+  const getCanvasPos = e => {
+    const rect = c.getBoundingClientRect();
+    return {
+      x: ((e.clientX - rect.left) / rect.width) * W,
+      y: ((e.clientY - rect.top) / rect.height) * H
+    };
+  };
+
+  c.onpointerdown = e => {
+    initAudio();
+    finger = getCanvasPos(e);
+    if (useBg && bg.paused) {
+      $('msg').hidden = true;
+      bg.play().catch(failBgPlay);
+    }
+    if (music.src && music.paused && !synthInterval) {
+      music.play().catch(() => {});
+    }
+    addParticles(finger.x, finger.y, 45, 4.8);
+  };
+
+  c.onpointermove = e => {
+    if (!finger) return;
+    const q = getCanvasPos(e);
+    for (let i = 0; i < 6; i++) {
+      addParticles(
+        finger.x + (q.x - finger.x) * (i / 6),
+        finger.y + (q.y - finger.y) * (i / 6),
+        3,
+        2.2
+      );
+    }
+    finger = q;
+  };
+
+  c.onpointerup = c.onpointercancel = () => { finger = null; };
+
+  $('light').onclick = () => {
+    lamp = !lamp;
+    $('lamp').hidden = !lamp;
+    $('light').textContent = lamp ? '💡 Свет: вкл' : '💡 Свет: выкл';
+    $('light').classList.toggle('btn-active', lamp);
+  };
+
+  $('themeBtn').onclick = () => {
+    themeIdx = (themeIdx + 1) % THEMES.length;
+    $('themeName').textContent = THEMES[themeIdx].name;
+    addParticles(W / 2, H / 2, 75, 8.5);
+  };
+
+  $('wmBtn').onclick = () => {
+    showWatermark = !showWatermark;
+    $('wmBtn').classList.toggle('btn-active', showWatermark);
+  };
+
+  function formatTimer(sec) {
+    const m = String(Math.floor(sec / 60)).padStart(2, '0');
+    const s = String(sec % 60).padStart(2, '0');
+    return `${m}:${s}`;
+  }
+
+  $('rec').onclick = () => {
+    if (rec && rec.state === 'recording') {
+      try { rec.stop(); } catch (_) {}
+      music.pause();
+      bg.pause();
+      clearInterval(recTimer);
+      $('recBadge').hidden = true;
+      $('rec').textContent = '● Записать';
+      $('rec').classList.remove('recording');
+      return;
+    }
+
+    initAudio();
+    if (!window.MediaRecorder || !c.captureStream) {
+      $('msg').hidden = false;
+      $('msg').textContent = 'Этот браузер не поддерживает MediaRecorder. Используйте встроенную запись экрана iPhone.';
+      return;
+    }
+
+    if (useBg && bg.src) {
+      bg.currentTime = 0;
+      bg.play().catch(failBgPlay);
+    }
+    if (music.src) {
+      music.currentTime = 0;
+      music.play().catch(() => {});
+    }
+
+    const canvasStream = c.captureStream(30);
+    const combinedStream = new MediaStream(canvasStream.getVideoTracks());
+    if (out && out.stream) {
+      out.stream.getAudioTracks().forEach(t => combinedStream.addTrack(t));
+    }
+
+    const mimeCandidates = [
+      'video/mp4;codecs=avc1,mp4a.40.2',
+      'video/mp4',
+      'video/webm;codecs=vp8,opus',
+      'video/webm'
+    ];
+    const mimeType = (typeof MediaRecorder.isTypeSupported === 'function')
+      ? (mimeCandidates.find(m => MediaRecorder.isTypeSupported(m)) || '')
+      : '';
+
+    const chunks = [];
+    recBytes = 0;
+
+    const createRecorder = (streamToUse) => {
+      try {
+        return mimeType
+          ? new MediaRecorder(streamToUse, { mimeType, videoBitsPerSecond: 5_000_000 })
+          : new MediaRecorder(streamToUse);
+      } catch (_) {
+        return new MediaRecorder(streamToUse);
+      }
+    };
+
+    try {
+      rec = createRecorder(combinedStream);
+    } catch (_) {
+      // Фолбэк на запись видео без аудиодорожки, если устройство блокирует микширование
+      rec = createRecorder(canvasStream);
+    }
+
+    rec.ondataavailable = e => {
+      if (e.data && e.data.size > 0) {
+        chunks.push(e.data);
+        recBytes += e.data.size;
+      }
+    };
+
+    rec.onerror = err => {
+      $('msg').hidden = false;
+      $('msg').textContent = 'Ошибка записи: ' + (err.error ? err.error.message : 'сбой кодека');
+    };
+
+    rec.onstop = () => {
+      if (!chunks.length) {
+        $('msg').hidden = false;
+        $('msg').textContent = 'Запись пуста. Попробуйте записать 2–3 секунды.';
+        return;
+      }
+      const actualMime = rec.mimeType || mimeType || 'video/mp4';
+      const ext = actualMime.includes('mp4') ? 'mp4' : 'webm';
+      const blob = new Blob(chunks, { type: actualMime });
+      const fileName = `YG_BASS_${Date.now()}.${ext}`;
+      clip = new File([blob], fileName, { type: actualMime });
+
+      const sizeMb = (blob.size / (1024 * 1024)).toFixed(1);
+      $('save').hidden = false;
+      $('save').textContent = `📤 Сохранить ролик (${sizeMb} МБ)`;
+
+      const url = URL.createObjectURL(blob);
+      const fbLink = $('saveFallbackLink');
+      fbLink.href = url;
+      fbLink.download = fileName;
+      fbLink.hidden = false;
+    };
+
+    try {
+      rec.start(500);
+    } catch (_) {
+      // Если комбинация аудио+видео упала на start() в Safari — перезапускаем только видеопоток
+      rec = createRecorder(canvasStream);
+      rec.ondataavailable = e => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+      rec.onstop = () => {
+        const blob = new Blob(chunks, { type: rec.mimeType || 'video/mp4' });
+        const ext = (rec.mimeType || '').includes('webm') ? 'webm' : 'mp4';
+        const fileName = `YG_BASS_${Date.now()}.${ext}`;
+        clip = new File([blob], fileName, { type: blob.type });
+        $('save').hidden = false;
+        $('save').textContent = `📤 Сохранить ролик (${(blob.size / 1048576).toFixed(1)} МБ)`;
+        $('saveFallbackLink').href = URL.createObjectURL(blob);
+        $('saveFallbackLink').download = fileName;
+        $('saveFallbackLink').hidden = false;
+      };
+      rec.start();
+    }
+
+    recSec = 0;
+    $('recBadge').hidden = false;
+    $('recBadge').textContent = '● REC 00:00';
+    recTimer = setInterval(() => {
+      recSec++;
+      $('recBadge').textContent = '● REC ' + formatTimer(recSec);
+    }, 1000);
+
+    $('save').hidden = true;
+    $('saveFallbackLink').hidden = true;
+    $('rec').textContent = '■ Остановить';
+    $('rec').classList.add('recording');
+  };
+
+  $('save').onclick = async () => {
+    if (!clip) return;
+    if (navigator.canShare && navigator.canShare({ files: [clip] })) {
+      try {
+        await navigator.share({ files: [clip], title: 'YG BASS Studio' });
+        return;
+      } catch (_) {}
+    }
+    $('saveFallbackLink').click();
+  };
+
+  function addParticles(x, y, n, power) {
+    for (let i = 0; i < n && parts.length < 750; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const v = Math.random() * power;
+      parts.push({
+        x,
+        y,
+        vx: Math.cos(a) * v,
+        vy: Math.sin(a) * v,
+        l: 1,
+        d: 0.016 + Math.random() * 0.028,
+        r: 7 + Math.random() * 19
+      });
+    }
+  }
+
+  function triggerBoom(x, y) {
+    addParticles(x, y, 260, 23);
+    rings.push({ x, y, a: 0 });
+    shake = 32;
+
+    if (!ac || !an) return;
+    const len = Math.floor(ac.sampleRate * 0.75);
+    const buf = ac.createBuffer(1, len, ac.sampleRate);
+    const ch = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) {
+      ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2);
+    }
+    const src = ac.createBufferSource();
+    const flt = ac.createBiquadFilter();
+    flt.type = 'lowpass';
+    flt.frequency.value = 650;
+    src.buffer = buf;
+    src.connect(flt);
+    flt.connect(an);
+    src.start();
+  }
+
+  function trackHands(ox, oy, k, w, h) {
+    const res = hand.detectForVideo(dk, performance.now());
+    const landmarksList = res.landmarks || [];
+
+    $('handStatus').textContent = landmarksList.length
+      ? `✋ Активно рук: ${landmarksList.length}`
+      : '✋ Жесты: поиск рук';
+
+    for (let idx = 0; idx < 2; idx++) {
+      const m = landmarksList[idx];
+      const st = handStates[idx];
+      if (!m) {
+        st.tip = null;
+        st.shield = null;
+        st.pinched = false;
+        continue;
+      }
+
+      const P = i => ({ x: W - (ox + m[i].x * w * k), y: oy + m[i].y * h * k });
+      const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+      const wrist = P(0);
+      const up = i => dist(wrist, P(i)) > dist(wrist, P(i - 2)) * 1.15;
+
+      const thumb = P(4);
+      const indexTip = P(8);
+      const palmSize = Math.max(1, dist(wrist, P(9)));
+      const pinchRatio = dist(thumb, indexTip) / palmSize;
+
+      const isOpen = up(8) && up(12) && up(16) && up(20);
+      st.shield = isOpen ? { ...P(9), r: palmSize * 1.85 } : null;
+
+      if (!isOpen && up(8)) {
+        if (st.tip) {
+          for (let i = 0; i < 5; i++) {
+            addParticles(
+              st.tip.x + (indexTip.x - st.tip.x) * (i / 5),
+              st.tip.y + (indexTip.y - st.tip.y) * (i / 5),
+              3,
+              2.2
+            );
+          }
+        }
+        st.tip = indexTip;
+      } else {
+        st.tip = null;
+      }
+
+      if (pinchRatio < 0.24 && !st.pinched) {
+        st.pinched = true;
+        triggerBoom((thumb.x + indexTip.x) / 2, (thumb.y + indexTip.y) / 2);
+      } else if (pinchRatio > 0.45) {
+        st.pinched = false;
+      }
+    }
+  }
+
+  function renderFrame(now) {
+    requestAnimationFrame(renderFrame);
+
+    let bass = 0;
+    if (an && data) {
+      an.getByteFrequencyData(data);
+      for (let i = 0; i < 6; i++) bass += data[i];
+      bass /= 6 * 255;
+    }
+
+    const theme = THEMES[themeIdx];
+
+    g.globalCompositeOperation = 'source-over';
+    g.globalAlpha = 1;
+    g.fillStyle = '#07070b';
+    g.fillRect(0, 0, W, H);
+
+    g.save();
+    if (shake > 0.4) {
+      g.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
+      shake *= 0.89;
+    }
+
+    const w = vid.videoWidth;
+    const h = vid.videoHeight;
+    if (w && h) {
+      const k = Math.max(W / w, H / h);
+      const ox = (W - w * k) / 2;
+      const oy = (H - h * k) / 2;
+      if (dk.width !== w || dk.height !== h) {
+        dk.width = w;
+        dk.height = h;
+      }
+      dg.globalCompositeOperation = 'source-over';
+      dg.drawImage(vid, 0, 0, w, h);
+      if (lamp) {
+        dg.globalCompositeOperation = 'lighter';
+        dg.globalAlpha = 0.35;
+        dg.drawImage(dk, 0, 0);
+        dg.globalAlpha = 1;
+      }
+      if (!useBg) {
+        const z = 1 + (bass > 0.72 ? (bass - 0.72) * 0.26 : 0);
+        g.save();
+        g.translate(W / 2, H / 2);
+        g.scale(-z, z);
+        g.translate(-W / 2, -H / 2);
+        g.drawImage(dk, ox, oy, w * k, h * k);
+        g.restore();
+      }
+      if (hand && vid.currentTime !== lastT) {
+        lastT = vid.currentTime;
+        trackHands(ox, oy, k, w, h);
+      }
+    }
+
+    if (useBg && bg.videoWidth) {
+      const k = Math.max(W / bg.videoWidth, H / bg.videoHeight);
+      const bw = bg.videoWidth * k;
+      const bh = bg.videoHeight * k;
+      const z = 1 + (bass > 0.72 ? (bass - 0.72) * 0.18 : 0);
+      g.save();
+      g.translate(W / 2, H / 2);
+      g.scale(z, z);
+      g.translate(-W / 2, -H / 2);
+      g.drawImage(bg, (W - bw) / 2, (H - bh) / 2, bw, bh);
+      g.restore();
+    }
+
+    // Эффекты наложения
+    g.globalCompositeOperation = 'lighter';
+
+    if (bass > 0.8 && now - beatAt > 420) {
+      beatAt = now;
+      rings.push({ x: W / 2, y: H / 2, a: 0 });
+      shake = Math.max(shake, 13);
+    }
+
+    for (const st of handStates) {
+      if (!st.shield) continue;
+      const sh = st.shield;
+      g.strokeStyle = theme.shieldColor;
+      g.lineWidth = 8;
+      for (let i = 0; i < 3; i++) {
+        const rot = (now / 280) * (i % 2 ? -1 : 1) + i * 2.1;
+        g.beginPath();
+        g.arc(sh.x, sh.y, sh.r * (1 - i * 0.22) * (1 + bass * 0.28), rot, rot + 4.4);
+        g.stroke();
+      }
+      g.fillStyle = theme.shieldBinary;
+      g.font = 'bold 26px ui-monospace, monospace';
+      g.textAlign = 'center';
+      for (let i = 0; i < 12; i++) {
+        const ang = now / 650 + i * 0.5236;
+        g.fillText(
+          'YG01'[i % 4],
+          sh.x + Math.cos(ang) * sh.r * 1.24,
+          sh.y + Math.sin(ang) * sh.r * 1.24
+        );
+      }
+    }
+
+    parts = parts.filter(p => (p.l -= p.d) > 0);
+    for (const p of parts) {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vx *= 0.94;
+      p.vy = p.vy * 0.94 - 0.22;
+      g.globalAlpha = p.l;
+      g.fillStyle = theme.particleFn(p.l);
+      g.beginPath();
+      g.arc(p.x, p.y, p.r * p.l, 0, Math.PI * 2);
+      g.fill();
+    }
+
+    rings = rings.filter(r => (r.a += 0.036) < 1);
+    for (const r of rings) {
+      g.globalAlpha = 1 - r.a;
+      g.strokeStyle = theme.ringColor;
+      g.lineWidth = 18 * (1 - r.a);
+      g.beginPath();
+      g.arc(r.x, r.y, r.a * H * 0.58, 0, Math.PI * 2);
+      g.stroke();
+    }
+
+    g.restore();
+
+    if (showWatermark) {
+      g.globalCompositeOperation = 'source-over';
+      g.globalAlpha = 0.94;
+      const grad = g.createLinearGradient(W - 260, 45, W - 45, 95);
+      grad.addColorStop(0, '#fbe59e');
+      grad.addColorStop(0.5, '#d4af37');
+      grad.addColorStop(1, '#fff3cc');
+      g.fillStyle = grad;
+      g.font = '900 38px -apple-system, BlinkMacSystemFont, system-ui, sans-serif';
+      g.textAlign = 'right';
+      g.shadowColor = 'rgba(0,0,0,0.8)';
+      g.shadowBlur = 10;
+      g.fillText('YG BASS', W - 48, 86);
+      g.shadowBlur = 0;
+    }
+  }
+
+  requestAnimationFrame(renderFrame);
+
+
+  /* ============================================================================
+     МОДУЛЬ 2: СТУДИЯ РИНГТОНОВ ДЛЯ IPHONE (30 СЕК, ВОЛНА, МАСТЕРИНГ, .M4R / .WAV)
+     ============================================================================ */
+  const waveCanvas = $('waveCanvas');
+  const wg = waveCanvas.getContext('2d');
+  const rtAudioPlayer = $('rtAudioPlayer');
+
+  let rtAudioBuffer = null;
+  let rtPeaks = [];
+  let rtStart = 0;
+  let rtDuration = 30.0;
+  const MAX_RINGTONE_SEC = 30.0;
+
+  let rtFadeIn = 1.5;
+  let rtFadeOut = 2.0;
+  let rtBassBoost = true;
+  let rtPreviewRAF = null;
+  let rtPreviewUrl = null;
+
+  function decodeBufferCompat(ctx, arrayBuf) {
+    return new Promise((resolve, reject) => {
+      const p = ctx.decodeAudioData(arrayBuf, resolve, reject);
+      if (p && typeof p.then === 'function') {
+        p.then(resolve).catch(reject);
+      }
+    });
+  }
+
+  async function loadMediaForRingtone(file) {
+    if (!file) return;
+    stopRingtonePreview();
+    $('rtDirectDownload').hidden = true;
+    showRtStatus('⏳ Извлекаем звук из файла…');
+
+    // Создаём/разблокируем AudioContext прямо внутри пользовательского события!
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    const tmpCtx = new AudioCtx();
+    if (tmpCtx.state === 'suspended') {
+      tmpCtx.resume().catch(() => {});
+    }
+
+    try {
+      const arrayBuf = await file.arrayBuffer();
+      const decoded = await decodeBufferCompat(tmpCtx, arrayBuf);
+      try { await tmpCtx.close(); } catch (_) {}
+
+      rtAudioBuffer = decoded;
+      const total = decoded.duration;
+      rtStart = 0;
+      rtDuration = Math.min(MAX_RINGTONE_SEC, Math.max(1.0, total));
+
+      const numBars = 220;
+      const ch0 = decoded.getChannelData(0);
+      const ch1 = decoded.numberOfChannels > 1 ? decoded.getChannelData(1) : ch0;
+      const blockSize = Math.max(1, Math.floor(ch0.length / numBars));
+      rtPeaks = [];
+      let maxPeak = 0.001;
+
+      for (let i = 0; i < numBars; i++) {
+        let sum = 0;
+        const offset = i * blockSize;
+        const step = Math.max(1, Math.floor(blockSize / 64));
+        let count = 0;
+        for (let j = 0; j < blockSize && offset + j < ch0.length; j += step) {
+          const v = Math.max(Math.abs(ch0[offset + j]), Math.abs(ch1[offset + j]));
+          sum += v;
+          count++;
+        }
+        const avg = count ? sum / count : 0;
+        if (avg > maxPeak) maxPeak = avg;
+        rtPeaks.push(avg);
+      }
+      rtPeaks = rtPeaks.map(v => Math.min(1, v / maxPeak));
+
+      $('rtMetaBox').hidden = false;
+      $('rtFileName').textContent = file.name;
+      $('rtFileStats').textContent = `Длительность: ${total.toFixed(1)} с • ${decoded.sampleRate} Гц • ${decoded.numberOfChannels} кан.`;
+
+      updateRingtoneMetrics();
+      drawWaveform();
+      showRtStatus('✅ Трек загружен! Двигайте золотую рамку для выбора 30 сек.');
+    } catch (err) {
+      try { await tmpCtx.close(); } catch (_) {}
+      showRtStatus('⚠️ Не удалось декодировать аудио из файла. Попробуйте MP3, M4A, WAV или MP4.');
+    }
+  }
+
+  $('rtFile').onchange = e => {
+    const f = e.target.files && e.target.files[0];
+    if (f) loadMediaForRingtone(f);
+  };
+
+  $('rtUseStudioTrack').onclick = () => {
+    if (lastLoadedMediaFile) loadMediaForRingtone(lastLoadedMediaFile);
+  };
+
+  function showRtStatus(text) {
+    $('rtStatus').hidden = false;
+    $('rtStatus').textContent = text;
+  }
+
+  function clampRingtoneWindow() {
+    if (!rtAudioBuffer) return;
+    const total = rtAudioBuffer.duration;
+    const maxAllowed = Math.min(MAX_RINGTONE_SEC, total);
+    rtDuration = Math.max(1.0, Math.min(maxAllowed, rtDuration));
+    rtStart = Math.max(0, Math.min(total - rtDuration, rtStart));
+  }
+
+  function updateRingtoneMetrics() {
+    clampRingtoneWindow();
+    $('rtStartVal').textContent = rtStart.toFixed(1) + ' с';
+    $('rtDurVal').textContent = rtDuration.toFixed(1) + ' с';
+    $('rtEndVal').textContent = (rtStart + rtDuration).toFixed(1) + ' с';
+    $('rtPlayTime').textContent = `0.0 / ${rtDuration.toFixed(1)} с`;
+  }
+
+  function drawWaveform(playheadSec = -1) {
+    const Ww = waveCanvas.width;
+    const Hw = waveCanvas.height;
+    wg.clearRect(0, 0, Ww, Hw);
+
+    wg.fillStyle = '#09090e';
+    wg.fillRect(0, 0, Ww, Hw);
+
+    wg.strokeStyle = 'rgba(212, 175, 55, 0.08)';
+    wg.lineWidth = 1;
+    for (let x = 0; x < Ww; x += 60) {
+      wg.beginPath();
+      wg.moveTo(x, 0);
+      wg.lineTo(x, Hw);
+      wg.stroke();
+    }
+
+    if (!rtAudioBuffer || !rtPeaks.length) {
+      wg.fillStyle = '#9c9282';
+      wg.font = '600 26px -apple-system, system-ui, sans-serif';
+      wg.textAlign = 'center';
+      wg.fillText('Загрузите аудио или видео выше, чтобы увидеть волну', Ww / 2, Hw / 2 + 8);
+      return;
+    }
+
+    const total = rtAudioBuffer.duration;
+    const selX1 = (rtStart / total) * Ww;
+    const selX2 = ((rtStart + rtDuration) / total) * Ww;
+
+    const selGrad = wg.createLinearGradient(0, 0, 0, Hw);
+    selGrad.addColorStop(0, 'rgba(212, 175, 55, 0.24)');
+    selGrad.addColorStop(0.5, 'rgba(212, 175, 55, 0.08)');
+    selGrad.addColorStop(1, 'rgba(212, 175, 55, 0.24)');
+    wg.fillStyle = selGrad;
+    wg.fillRect(selX1, 0, Math.max(4, selX2 - selX1), Hw);
+
+    const barStep = Ww / rtPeaks.length;
+    const barW = Math.max(2, barStep * 0.64);
+    for (let i = 0; i < rtPeaks.length; i++) {
+      const x = i * barStep + (barStep - barW) / 2;
+      const inSel = x + barW >= selX1 && x <= selX2;
+      const amp = Math.max(0.06, rtPeaks[i]) * (Hw * 0.78);
+      const y = (Hw - amp) / 2;
+
+      if (inSel) {
+        const barGrad = wg.createLinearGradient(0, y, 0, y + amp);
+        barGrad.addColorStop(0, '#fff0b8');
+        barGrad.addColorStop(0.5, '#d4af37');
+        barGrad.addColorStop(1, '#9c761c');
+        wg.fillStyle = barGrad;
+      } else {
+        wg.fillStyle = 'rgba(130, 122, 108, 0.32)';
+      }
+
+      wg.beginPath();
+      if (wg.roundRect) wg.roundRect(x, y, barW, amp, 3);
+      else wg.rect(x, y, barW, amp);
+      wg.fill();
+    }
+
+    wg.strokeStyle = '#fbe59e';
+    wg.lineWidth = 4;
+    wg.strokeRect(selX1 + 2, 2, Math.max(6, selX2 - selX1 - 4), Hw - 4);
+
+    wg.fillStyle = '#d4af37';
+    wg.fillRect(selX1, Hw / 2 - 28, 12, 56);
+    wg.fillRect(selX2 - 12, Hw / 2 - 28, 12, 56);
+
+    if (playheadSec >= 0) {
+      const px = ((rtStart + playheadSec) / total) * Ww;
+      wg.strokeStyle = '#ffffff';
+      wg.lineWidth = 3;
+      wg.beginPath();
+      wg.moveTo(px, 0);
+      wg.lineTo(px, Hw);
+      wg.stroke();
+    }
+  }
+
+  let dragMode = null;
+  let dragStartX = 0;
+  let dragOrigStart = 0;
+  let dragOrigDur = 0;
+
+  function getWaveTimeFromEvent(e) {
+    const rect = waveCanvas.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    return ratio * rtAudioBuffer.duration;
+  }
+
+  waveCanvas.onpointerdown = e => {
+    if (!rtAudioBuffer) return;
+    if (waveCanvas.setPointerCapture) {
+      try { waveCanvas.setPointerCapture(e.pointerId); } catch (_) {}
+    }
+    const t = getWaveTimeFromEvent(e);
+    const edgeTol = rtAudioBuffer.duration * 0.05;
+
+    dragStartX = t;
+    dragOrigStart = rtStart;
+    dragOrigDur = rtDuration;
+
+    if (Math.abs(t - rtStart) <= edgeTol) {
+      dragMode = 'left';
+    } else if (Math.abs(t - (rtStart + rtDuration)) <= edgeTol) {
+      dragMode = 'right';
+    } else if (t >= rtStart && t <= rtStart + rtDuration) {
+      dragMode = 'move';
+    } else {
+      rtStart = t - rtDuration / 2;
+      updateRingtoneMetrics();
+      drawWaveform();
+      dragMode = 'move';
+      dragOrigStart = rtStart;
+    }
+  };
+
+  waveCanvas.onpointermove = e => {
+    if (!dragMode || !rtAudioBuffer) return;
+    const t = getWaveTimeFromEvent(e);
+    const delta = t - dragStartX;
+    const total = rtAudioBuffer.duration;
+
+    if (dragMode === 'move') {
+      rtStart = dragOrigStart + delta;
+    } else if (dragMode === 'left') {
+      const origEnd = dragOrigStart + dragOrigDur;
+      const minStart = Math.max(0, origEnd - MAX_RINGTONE_SEC);
+      const maxStart = origEnd - 1.0;
+      rtStart = Math.max(minStart, Math.min(maxStart, dragOrigStart + delta));
+      rtDuration = origEnd - rtStart;
+    } else if (dragMode === 'right') {
+      const maxDur = Math.min(MAX_RINGTONE_SEC, total - dragOrigStart);
+      rtDuration = Math.max(1.0, Math.min(maxDur, dragOrigDur + delta));
+    }
+
+    updateRingtoneMetrics();
+    drawWaveform();
+  };
+
+  waveCanvas.onpointerup = waveCanvas.onpointercancel = () => {
+    dragMode = null;
+  };
+
+  function setPresetDuration(sec) {
+    if (!rtAudioBuffer) return;
+    rtDuration = Math.min(sec, rtAudioBuffer.duration);
+    updateRingtoneMetrics();
+    drawWaveform();
+  }
+
+  $('rtPreset30').onclick = () => setPresetDuration(30.0);
+  $('rtPreset20').onclick = () => setPresetDuration(20.0);
+  $('rtPreset15').onclick = () => setPresetDuration(15.0);
+
+  $('rtNudgeLeft').onclick = () => {
+    if (!rtAudioBuffer) return;
+    rtStart = Math.max(0, rtStart - 0.5);
+    updateRingtoneMetrics();
+    drawWaveform();
+  };
+
+  $('rtNudgeRight').onclick = () => {
+    if (!rtAudioBuffer) return;
+    rtStart = Math.min(rtAudioBuffer.duration - rtDuration, rtStart + 0.5);
+    updateRingtoneMetrics();
+    drawWaveform();
+  };
+
+  function setupPillGroup(groupId, onChange) {
+    const grp = $(groupId);
+    grp.querySelectorAll('.mini-pill').forEach(btn => {
+      btn.onclick = () => {
+        grp.querySelectorAll('.mini-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        onChange(parseFloat(btn.dataset.val));
+      };
+    });
+  }
+
+  setupPillGroup('fadeInGroup', val => { rtFadeIn = val; });
+  setupPillGroup('fadeOutGroup', val => { rtFadeOut = val; });
+
+  $('rtBassBoostBtn').onclick = () => {
+    rtBassBoost = !rtBassBoost;
+    $('rtBassBoostBtn').textContent = rtBassBoost ? 'Вкл' : 'Выкл';
+    $('rtBassBoostBtn').classList.toggle('active', rtBassBoost);
+  };
+
+  // Предпрослушивание через <audio> (звучит на iPhone даже при включённом беззвучном режиме!)
+  function stopRingtonePreview() {
+    rtAudioPlayer.pause();
+    if (rtPreviewRAF) {
+      cancelAnimationFrame(rtPreviewRAF);
+      rtPreviewRAF = null;
+    }
+    $('rtPreviewBtn').textContent = '▶ Прослушать фрагмент (повтор)';
+    $('rtPreviewBtn').classList.remove('btn-active');
+    drawWaveform(-1);
+  }
+
+  async function startRingtonePreview() {
+    if (!rtAudioBuffer) {
+      showRtStatus('Сначала загрузите аудио или видеофайл в Блоке 1.');
+      return;
+    }
+    stopRingtonePreview();
+    $('rtPreviewBtn').textContent = '⏳ Подготовка звука…';
+
+    try {
+      const mastered = await renderMasteredRingtoneBuffer();
+      const wavBlob = encodeWavBlob(mastered);
+      if (rtPreviewUrl) URL.revokeObjectURL(rtPreviewUrl);
+      rtPreviewUrl = URL.createObjectURL(wavBlob);
+
+      rtAudioPlayer.src = rtPreviewUrl;
+      rtAudioPlayer.currentTime = 0;
+      await rtAudioPlayer.play();
+
+      $('rtPreviewBtn').textContent = '⏹ Остановить прослушивание';
+      $('rtPreviewBtn').classList.add('btn-active');
+
+      const tick = () => {
+        if (rtAudioPlayer.paused) return;
+        const elapsed = rtAudioPlayer.currentTime || 0;
+        $('rtPlayTime').textContent = `${elapsed.toFixed(1)} / ${rtDuration.toFixed(1)} с`;
+        drawWaveform(elapsed);
+        rtPreviewRAF = requestAnimationFrame(tick);
+      };
+      rtPreviewRAF = requestAnimationFrame(tick);
+    } catch (e) {
+      $('rtPreviewBtn').textContent = '▶ Прослушать фрагмент (повтор)';
+      showRtStatus('Не удалось воспроизвести: ' + e.message);
+    }
+  }
+
+  $('rtPreviewBtn').onclick = () => {
+    if (!rtAudioPlayer.paused) stopRingtonePreview();
+    else startRingtonePreview();
+  };
+
+  async function renderMasteredRingtoneBuffer() {
+    const sampleRate = 44100;
+    const frameCount = Math.max(1, Math.floor(rtDuration * sampleRate));
+    const OfflineCtx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    const offline = new OfflineCtx(2, frameCount, sampleRate);
+
+    const src = offline.createBufferSource();
+    src.buffer = rtAudioBuffer;
+
+    const masterGain = offline.createGain();
+    if (rtFadeIn > 0.05) {
+      const fi = Math.min(rtFadeIn, rtDuration * 0.45);
+      masterGain.gain.setValueAtTime(0.001, 0);
+      masterGain.gain.linearRampToValueAtTime(1.0, fi);
+    } else {
+      masterGain.gain.setValueAtTime(1.0, 0);
+    }
+
+    if (rtFadeOut > 0.05) {
+      const fo = Math.min(rtFadeOut, rtDuration * 0.45);
+      masterGain.gain.setValueAtTime(1.0, Math.max(0, rtDuration - fo));
+      masterGain.gain.linearRampToValueAtTime(0.0001, rtDuration);
+    }
+
+    if (rtBassBoost) {
+      const lowShelf = offline.createBiquadFilter();
+      lowShelf.type = 'lowshelf';
+      lowShelf.frequency.value = 85;
+      lowShelf.gain.value = 4.5;
+
+      const comp = offline.createDynamicsCompressor();
+      comp.threshold.value = -8;
+      comp.knee.value = 10;
+      comp.ratio.value = 4;
+      comp.attack.value = 0.005;
+      comp.release.value = 0.12;
+
+      src.connect(lowShelf);
+      lowShelf.connect(comp);
+      comp.connect(masterGain);
+    } else {
+      src.connect(masterGain);
+    }
+
+    masterGain.connect(offline.destination);
+    src.start(0, rtStart, rtDuration);
+
+    const rendered = await offline.startRendering();
+
+    let peak = 0;
+    for (let ch = 0; ch < 2; ch++) {
+      const d = rendered.getChannelData(ch);
+      for (let i = 0; i < d.length; i++) {
+        const a = Math.abs(d[i]);
+        if (a > peak) peak = a;
+      }
+    }
+    if (peak > 0.001) {
+      const scale = 0.95 / peak;
+      for (let ch = 0; ch < 2; ch++) {
+        const d = rendered.getChannelData(ch);
+        for (let i = 0; i < d.length; i++) d[i] *= scale;
+      }
+    }
+
+    return rendered;
+  }
+
+  function encodeWavBlob(audioBuffer) {
+    const numCh = 2;
+    const sampleRate = audioBuffer.sampleRate;
+    const len = audioBuffer.length;
+    const bytesPerSample = 2;
+    const blockAlign = numCh * bytesPerSample;
+    const dataSize = len * blockAlign;
+    const buf = new ArrayBuffer(44 + dataSize);
+    const view = new DataView(buf);
+
+    const writeStr = (off, str) => {
+      for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i));
+    };
+
+    writeStr(0, 'RIFF');
+    view.setUint32(4, 36 + dataSize, true);
+    writeStr(8, 'WAVE');
+    writeStr(12, 'fmt ');
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true);
+    view.setUint16(22, numCh, true);
+    view.setUint32(24, sampleRate, true);
+    view.setUint32(28, sampleRate * blockAlign, true);
+    view.setUint16(32, blockAlign, true);
+    view.setUint16(34, 16, true);
+    writeStr(36, 'data');
+    view.setUint32(40, dataSize, true);
+
+    const ch0 = audioBuffer.getChannelData(0);
+    const ch1 = audioBuffer.numberOfChannels > 1 ? audioBuffer.getChannelData(1) : ch0;
+    let offset = 44;
+    for (let i = 0; i < len; i++) {
+      const s0 = Math.max(-1, Math.min(1, ch0[i]));
+      const s1 = Math.max(-1, Math.min(1, ch1[i]));
+      view.setInt16(offset, s0 < 0 ? s0 * 0x8000 : s0 * 0x7FFF, true);
+      view.setInt16(offset + 2, s1 < 0 ? s1 * 0x8000 : s1 * 0x7FFF, true);
+      offset += 4;
+    }
+    return new Blob([buf], { type: 'audio/wav' });
+  }
+
+  function u32(v) { return new Uint8Array([(v >>> 24) & 255, (v >>> 16) & 255, (v >>> 8) & 255, v & 255]); }
+  function u16(v) { return new Uint8Array([(v >>> 8) & 255, v & 255]); }
+  function strBytes(s) { return new TextEncoder().encode(s); }
+  function concatBytes(arrays) {
+    const total = arrays.reduce((acc, a) => acc + a.length, 0);
+    const out = new Uint8Array(total);
+    let off = 0;
+    for (const a of arrays) { out.set(a, off); off += a.length; }
+    return out;
+  }
+  function mp4Box(type, payload) {
+    return concatBytes([u32(8 + payload.length), strBytes(type), payload]);
+  }
+  function mp4FullBox(type, version, flags, payload) {
+    const vf = new Uint8Array([version, (flags >>> 16) & 255, (flags >>> 8) & 255, flags & 255]);
+    return mp4Box(type, concatBytes([vf, payload]));
+  }
+
+  function buildM4RContainer(aacFrames, ascBytes, sampleRate) {
+    const totalSamples = aacFrames.length * 1024;
+    const frameSizes = aacFrames.map(f => f.length);
+    const mdatPayload = concatBytes(aacFrames);
+
+    const ftyp = mp4Box('ftyp', concatBytes([
+      strBytes('M4A '), u32(0), strBytes('M4A '), strBytes('mp42'), strBytes('isom')
+    ]));
+
+    const mvhd = mp4FullBox('mvhd', 0, 0, concatBytes([
+      u32(0), u32(0), u32(sampleRate), u32(totalSamples),
+      u32(0x00010000), u16(0x0100), new Uint8Array(10),
+      u32(0x00010000), u32(0), u32(0), u32(0), u32(0x00010000), u32(0), u32(0), u32(0), u32(0x40000000),
+      new Uint8Array(24), u32(2)
+    ]));
+
+    const tkhd = mp4FullBox('tkhd', 0, 7, concatBytes([
+      u32(0), u32(0), u32(1), u32(0), u32(totalSamples),
+      new Uint8Array(8), u16(0), u16(0), u16(0x0100), u16(0),
+      u32(0x00010000), u32(0), u32(0), u32(0), u32(0x00010000), u32(0), u32(0), u32(0), u32(0x40000000),
+      u32(0), u32(0)
+    ]));
+
+    const mdhd = mp4FullBox('mdhd', 0, 0, concatBytes([
+      u32(0), u32(0), u32(sampleRate), u32(totalSamples), u16(0x55C4), u16(0)
+    ]));
+
+    const hdlr = mp4FullBox('hdlr', 0, 0, concatBytes([
+      u32(0), strBytes('soun'), new Uint8Array(12), strBytes('SoundHandler\0')
+    ]));
+
+    const smhd = mp4FullBox('smhd', 0, 0, new Uint8Array(4));
+    const dref = mp4FullBox('dref', 0, 0, concatBytes([u32(1), mp4FullBox('url ', 0, 1, new Uint8Array(0))]));
+    const dinf = mp4Box('dinf', dref);
+
+    const esDescriptor = concatBytes([
+      new Uint8Array([0x03, 23 + ascBytes.length, 0x00, 0x01, 0x00]),
+      new Uint8Array([0x04, 15 + ascBytes.length, 0x40, 0x15, 0x00, 0x00, 0x00, 0x00, 0x02, 0xEE, 0x00, 0x00, 0x02, 0xEE, 0x00]),
+      new Uint8Array([0x05, ascBytes.length]),
+      ascBytes,
+      new Uint8Array([0x06, 0x01, 0x02])
+    ]);
+    const esds = mp4FullBox('esds', 0, 0, esDescriptor);
+
+    const mp4a = mp4Box('mp4a', concatBytes([
+      new Uint8Array(6), u16(1), new Uint8Array(8),
+      u16(2), u16(16), u16(0), u16(0), u32(sampleRate << 16),
+      esds
+    ]));
+
+    const stsd = mp4FullBox('stsd', 0, 0, concatBytes([u32(1), mp4a]));
+    const stts = mp4FullBox('stts', 0, 0, concatBytes([u32(1), u32(aacFrames.length), u32(1024)]));
+    const stsc = mp4FullBox('stsc', 0, 0, concatBytes([u32(1), u32(1), u32(aacFrames.length), u32(1)]));
+
+    const stszEntries = new Uint8Array(aacFrames.length * 4);
+    const stszView = new DataView(stszEntries.buffer);
+    frameSizes.forEach((sz, idx) => stszView.setUint32(idx * 4, sz, false));
+    const stsz = mp4FullBox('stsz', 0, 0, concatBytes([u32(0), u32(aacFrames.length), stszEntries]));
+
+    const stcoPlaceholder = mp4FullBox('stco', 0, 0, concatBytes([u32(1), u32(0)]));
+    const makeMoov = (stcoBox) => mp4Box('moov', concatBytes([
+      mvhd,
+      mp4Box('trak', concatBytes([
+        tkhd,
+        mp4Box('mdia', concatBytes([
+          mdhd, hdlr,
+          mp4Box('minf', concatBytes([
+            smhd, dinf,
+            mp4Box('stbl', concatBytes([stsd, stts, stsc, stsz, stcoBox]))
+          ]))
+        ]))
+      ]))
+    ]));
+
+    const draftMoov = makeMoov(stcoPlaceholder);
+    const mdatDataOffset = ftyp.length + draftMoov.length + 8;
+    const realStco = mp4FullBox('stco', 0, 0, concatBytes([u32(1), u32(mdatDataOffset)]));
+    const finalMoov = makeMoov(realStco);
+    const mdat = mp4Box('mdat', mdatPayload);
+
+    return new Blob([ftyp, finalMoov, mdat], { type: 'audio/x-m4r' });
+  }
+
+  async function encodeM4RBlob(audioBuffer) {
+    if (typeof AudioEncoder === 'undefined' || typeof AudioData === 'undefined') return null;
+
+    return await Promise.race([
+      (async () => {
+        const config = {
+          codec: 'mp4a.40.2',
+          sampleRate: 44100,
+          numberOfChannels: 2,
+          bitrate: 192000
+        };
+        const support = await AudioEncoder.isConfigSupported(config);
+        if (!support || !support.supported) return null;
+
+        const aacFrames = [];
+        let ascBytes = new Uint8Array([0x12, 0x10]);
+        let failed = false;
+
+        const encoder = new AudioEncoder({
+          output: (chunk, meta) => {
+            if (meta && meta.decoderConfig && meta.decoderConfig.description) {
+              ascBytes = new Uint8Array(meta.decoderConfig.description);
+            }
+            const bytes = new Uint8Array(chunk.byteLength);
+            chunk.copyTo(bytes);
+            aacFrames.push(bytes);
+          },
+          error: () => { failed = true; }
+        });
+
+        encoder.configure(config);
+
+        const ch0 = audioBuffer.getChannelData(0);
+        const ch1 = audioBuffer.numberOfChannels > 1 ? audioBuffer.getChannelData(1) : ch0;
+        const totalFrames = audioBuffer.length;
+        const chunkSize = 1024;
+
+        for (let offset = 0; offset < totalFrames && !failed; offset += chunkSize) {
+          const count = Math.min(chunkSize, totalFrames - offset);
+          const planar = new Float32Array(count * 2);
+          planar.set(ch0.subarray(offset, offset + count), 0);
+          planar.set(ch1.subarray(offset, offset + count), count);
+
+          const audioData = new AudioData({
+            format: 'f32-planar',
+            sampleRate: 44100,
+            numberOfFrames: count,
+            numberOfChannels: 2,
+            timestamp: Math.round((offset / 44100) * 1_000_000),
+            data: planar
+          });
+          encoder.encode(audioData);
+          audioData.close();
+        }
+
+        if (failed) return null;
+        await encoder.flush();
+        encoder.close();
+
+        if (failed || !aacFrames.length) return null;
+        return buildM4RContainer(aacFrames, ascBytes, 44100);
+      })().catch(() => null),
+      new Promise(resolve => setTimeout(() => resolve(null), 3500))
+    ]);
+  }
+
+  async function deliverRingtoneBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const dlLink = $('rtDirectDownload');
+    dlLink.href = url;
+    dlLink.download = filename;
+    dlLink.textContent = `⬇️ Скачать ${filename}`;
+    dlLink.hidden = false;
+
+    const file = new File([blob], filename, { type: blob.type });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file], title: filename });
+        return;
+      } catch (_) {}
+    }
+    dlLink.click();
+  }
+
+  $('rtExportM4R').onclick = async () => {
+    if (!rtAudioBuffer) {
+      showRtStatus('Сначала загрузите аудио или видеофайл в Блоке 1.');
+      return;
+    }
+    stopRingtonePreview();
+    showRtStatus('⏳ Мастеринг и сборка рингтона для iPhone…');
+
+    try {
+      const mastered = await renderMasteredRingtoneBuffer();
+      const baseName = ($('rtFileName').textContent || 'YG_Ringtone').replace(/\.[^.]+$/, '');
+      const m4rBlob = await encodeM4RBlob(mastered);
+
+      if (m4rBlob) {
+        const fname = `${baseName}_30s.m4r`;
+        await deliverRingtoneBlob(m4rBlob, fname);
+        showRtStatus(`✅ Готово: ${fname} (${rtDuration.toFixed(1)} с)`);
+      } else {
+        const wavBlob = encodeWavBlob(mastered);
+        const fname = `${baseName}_30s_iPhone.wav`;
+        await deliverRingtoneBlob(wavBlob, fname);
+        showRtStatus(`✅ Готово: ${fname} (${rtDuration.toFixed(1)} с) — откройте в GarageBand!`);
+      }
+    } catch (e) {
+      showRtStatus('Ошибка экспорта: ' + e.message);
+    }
+  };
+
+  $('rtExportWav').onclick = async () => {
+    if (!rtAudioBuffer) {
+      showRtStatus('Сначала загрузите аудио или видеофайл в Блоке 1.');
+      return;
+    }
+    stopRingtonePreview();
+    showRtStatus('⏳ Подготовка студийного .WAV…');
+
+    try {
+      const mastered = await renderMasteredRingtoneBuffer();
+      const wavBlob = encodeWavBlob(mastered);
+      const baseName = ($('rtFileName').textContent || 'YG_Ringtone').replace(/\.[^.]+$/, '');
+      const fname = `${baseName}_30s_iPhone.wav`;
+      await deliverRingtoneBlob(wavBlob, fname);
+      showRtStatus(`✅ Готово: ${fname} (${rtDuration.toFixed(1)} с)`);
+    } catch (e) {
+      showRtStatus('Ошибка экспорта: ' + e.message);
+    }
+  };
+
+  drawWaveform();
+})();
+</script>
+</body>
+</html>
